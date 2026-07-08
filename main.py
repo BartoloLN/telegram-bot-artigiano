@@ -32,7 +32,21 @@ def send_welcome(message):
 @bot.message_handler(func=lambda message: True)
 def handle_menu(message):
     if message.text == "📸 Vedi Catalogo":
-        bot.reply_to(message, "🎨 **Catalogo Creazioni** 🎨\n\n✨ Presto caricheremo qui le foto dei prodotti direttamente sul Cloud!")
+        didascalia = (
+            "🎨 **Le nostre Creazioni** 🎨\n\n"
+            "✨ *Grembiule Artigianale RobyLab*\n"
+            "🧵 Realizzato a mano con materiali di alta qualità\n"
+            "💰 Prezzo: 35,00€\n\n"
+            "Ti piace? Clicca su '✏️ Ordini Personalizzati' per richiedere il tuo!"
+        )
+        
+        try:
+            with open("grembiule.jpg", "rb") as foto_locale:
+                bot.send_photo(message.chat.id, foto_locale, caption=didascalia, parse_mode="Markdown")
+        except FileNotFoundError:
+            bot.reply_to(message, "Ops! Non ho trovato il file 'grembiule.jpg' nella cartella del bot. Controlla il nome o l'estensione! 🛠️")
+        except Exception as e:
+            bot.reply_to(message, "Ops! Qualcosa è andato storto nel caricamento della foto. 🛠️")
             
     elif message.text == "✏️ Ordini Personalizzati":
         istruzioni = (
