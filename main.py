@@ -1,4 +1,5 @@
 import os
+import time
 import telebot
 from keep_alive import keep_alive
 
@@ -33,4 +34,5 @@ def echo_message(message):
 if __name__ == '__main__':
     keep_alive()
     print("Bot is running...")
-    bot.infinity_polling()
+    time.sleep(3)
+    bot.infinity_polling(skip_pending=True)
