@@ -40,7 +40,7 @@ def handle_menu(message):
             "Ti piace? Clicca su '✏️ Ordini Personalizzati' per richiedere il tuo!"
         )
         try:
-            with open("Grembiule.jpg", "rb") as foto_locale:
+            with open("prodotti/Grembiule.jpg", "rb") as foto_locale:
                 bot.send_photo(message.chat.id, foto_locale, caption=didascalia, parse_mode="Markdown")
         except FileNotFoundError:
             bot.reply_to(message, "Ops! Non ho trovato il file 'Grembiule.jpg' nella cartella del bot. Controlla il nome o l'estensione! 🛠️")
